@@ -1,0 +1,29 @@
+{
+  "aviso": "DADOS DEMONSTRATIVOS / FICTICIOS - USO EXCLUSIVO EM TESTE",
+  "usuarios": [
+    {
+      "id": "usr-ana-01",
+      "nome": "Ana",
+      "nomeCompleto": "Ana Costa (Demonstrativo)",
+      "email": "ana.demo@aquaroutes.local",
+      "senha": "demo123",
+      "perfil": "funcionario"
+    },
+    {
+      "id": "usr-carlos-02",
+      "nome": "Carlos",
+      "nomeCompleto": "Carlos Silva (Demonstrativo)",
+      "email": "carlos.demo@aquaroutes.local",
+      "senha": "demo123",
+      "perfil": "funcionario"
+    },
+    {
+      "id": "usr-marina-03",
+      "nome": "Marina",
+      "nomeCompleto": "Marina Oliveira (Demonstrativo)",
+      "email": "marina.demo@aquaroutes.local",
+      "senha": "demo123",
+      "perfil": "gestora"
+    }
+  ]
+}

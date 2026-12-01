@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaRoutes — Início</title>
+  <link rel="stylesheet" href="styles/theme.css" />
+  <style>
+    .topo-app {
+      background-color: var(--cor-primaria-escura);
+      color: #ffffff;
+      padding: var(--espaco-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--espaco-sm);
+      flex-wrap: wrap;
+    }
+
+    .topo-marca {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .selo-demo {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .btn-sair {
+      background-color: #ffffff;
+      color: var(--cor-primaria-escura);
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+    }
+
+    .btn-sair:hover {
+      background-color: var(--cor-primaria-clara);
+    }
+
+    .conteudo-home {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: var(--espaco-lg) var(--espaco-md);
+    }
+
+    .saudacao-box {
+      background-color: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-left: 5px solid var(--cor-primaria);
+      border-radius: var(--raio-borda);
+      padding: var(--espaco-md);
+      margin-bottom: var(--espaco-lg);
+    }
+
+    .saudacao-box h1 {
+      margin: 0 0 4px;
+      font-size: var(--tamanho-titulo);
+      color: var(--cor-primaria-escura);
+    }
+
+    .saudacao-box p {
+      margin: 0;
+      color: var(--cor-texto-suave);
+      font-size: 0.95rem;
+    }
+
+    .grid-resumo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--espaco-md);
+      margin-bottom: var(--espaco-lg);
+    }
+
+    .cartao-resumo {
+      background-color: var(--cor-superficie);
+      border: 1px solid var(--cor-borda);
+      border-radius: var(--raio-borda);
+      padding: var(--espaco-md);
+    }
+
+    .cartao-resumo span {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--cor-texto-suave);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .cartao-resumo strong {
+      font-size: 1.8rem;
+      color: var(--cor-primaria-escura);
+    }
+
+    .cartao-resumo.sucesso strong {
+      color: var(--cor-sucesso);
+    }
+
+    .acoes-rapidas {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--espaco-md);
+    }
+
+    .btn-primario {
+      width: 100%;
+      background-color: var(--cor-primaria);
+      color: #ffffff;
+    }
+
+    .btn-primario:hover {
+      background-color: var(--cor-primaria-escura);
+    }
+
+    .btn-secundario {
+      width: 100%;
+      background-color: var(--cor-primaria-clara);
+      color: var(--cor-primaria-escura);
+    }
+
+    .btn-secundario:hover {
+      background-color: #cbe9fa;
+    }
+
+    .aviso-modulo {
+      margin-top: var(--espaco-md);
+      padding: 12px 14px;
+      border-radius: var(--raio-borda);
+      background-color: var(--cor-primaria-clara);
+      color: var(--cor-primaria-escura);
+      font-size: 0.9rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="topo-app">
+    <div class="topo-marca">
+      <span>AquaRoutes</span>
+      <span class="selo-demo">DEMO</span>
+    </div>
+    <button type="button" id="btn-sair" class="btn btn-sair">Sair</button>
+  </header>
+
+  <main class="conteudo-home">
+    <section class="saudacao-box" aria-live="polite">
+      <h1 id="titulo-saudacao">Olá!</h1>
+      <p id="subtitulo-perfil">Resumo demonstrativo do dia — dados fictícios para teste.</p>
+    </section>
+
+    <section class="grid-resumo" aria-label="Resumo de coletas do dia">
+      <article class="cartao-resumo">
+        <span>Coletas previstas hoje</span>
+        <strong id="total-previstas">0</strong>
+      </article>
+
+      <article class="cartao-resumo sucesso">
+        <span>Coletas realizadas hoje</span>
+        <strong id="total-realizadas">0</strong>
+      </article>
+    </section>
+
+    <section class="acoes-rapidas" aria-label="Ações principais">
+      <button type="button" id="btn-mapa" class="btn btn-primario">
+        Abrir mapa e pontos de coleta
+      </button>
+
+      <button type="button" id="btn-painel" class="btn btn-secundario">
+        Ir para o painel do gestor
+      </button>
+
+      <div id="aviso-modulo" class="aviso-modulo" role="status"></div>
+    </section>
+  </main>
+
+  <script src="js/auth-demo.js"></script>
+  <script>
+    const sessao = window.AquaAuthDemo.obterSessaoDemo();
+
+    // Se não houver sessão, retorna para o login
+    if (!sessao) {
+      window.location.href = "login.html";
+    } else {
+      const resumoPorUsuario = {
+        "usr-ana-01": { previstas: 6, realizadas: 2 },
+        "usr-carlos-02": { previstas: 5, realizadas: 3 },
+        "usr-marina-03": { previstas: 11, realizadas: 5 }
+      };
+
+      const resumo = resumoPorUsuario[sessao.id] || { previstas: 4, realizadas: 1 };
+
+      document.getElementById("titulo-saudacao").textContent = `Olá, ${sessao.nome}!`;
+      document.getElementById("subtitulo-perfil").textContent =
+        `Perfil: ${sessao.perfil} • Ambiente demonstrativo (dados fictícios).`;
+      document.getElementById("total-previstas").textContent = resumo.previstas;
+      document.getElementById("total-realizadas").textContent = resumo.realizadas;
+    }
+
+    document.getElementById("btn-sair").addEventListener("click", () => {
+      window.AquaAuthDemo.sairDemo("login.html");
+    });
+
+    const avisoModulo = document.getElementById("aviso-modulo");
+
+    document.getElementById("btn-mapa").addEventListener("click", () => {
+      avisoModulo.textContent =
+        "O módulo de mapa e pontos de coleta está na pasta frontend/mapa (Pessoa 3) e será integrado na branch principal.";
+      avisoModulo.style.display = "block";
+    });
+
+    document.getElementById("btn-painel").addEventListener("click", () => {
+      window.location.href = "../painel/painel.html";
+    });
+  </script>
+</body>
+</html>
