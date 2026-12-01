@@ -1,0 +1,176 @@
+ /* Estilos do Painel do Gestor - AquaRoutes (Pessoa 1) */
+.painel-topo {
+  background-color: var(--cor-primaria-escura);
+  color: #ffffff;
+  padding: var(--espaco-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-sm);
+  flex-wrap: wrap;
+}
+
+.painel-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.painel-marca h1 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.painel-selo {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.painel-acoes-topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-topo-claro {
+  background-color: #ffffff;
+  color: var(--cor-primaria-escura);
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+}
+
+.btn-topo-claro:hover {
+  background-color: var(--cor-primaria-clara);
+}
+
+.painel-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--espaco-lg) var(--espaco-md);
+}
+
+.painel-boas-vindas {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-left: 5px solid var(--cor-primaria);
+  border-radius: var(--raio-borda);
+  padding: var(--espaco-md);
+  margin-bottom: var(--espaco-lg);
+}
+
+.painel-boas-vindas h2 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+  color: var(--cor-primaria-escura);
+}
+
+.painel-boas-vindas p {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.95rem;
+}
+
+.grid-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espaco-md);
+  margin-bottom: var(--espaco-lg);
+}
+
+.cartao-kpi {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  padding: var(--espaco-md);
+}
+
+.cartao-kpi .rotulo {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+  margin-bottom: 6px;
+}
+
+.cartao-kpi .valor {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--cor-primaria-escura);
+  line-height: 1.2;
+}
+
+.cartao-kpi.realizadas .valor {
+  color: var(--cor-sucesso);
+}
+
+.cartao-kpi.pendentes .valor {
+  color: var(--cor-alerta);
+}
+
+.cartao-kpi .detalhe {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.secao-bloco {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  padding: var(--espaco-md);
+  margin-bottom: var(--espaco-lg);
+}
+
+.secao-bloco h3 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  color: var(--cor-primaria-escura);
+}
+
+.filtros-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--espaco-md);
+}
+
+.filtro-campo label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.filtro-campo select,
+.filtro-campo input {
+  width: 100%;
+  min-height: var(--altura-botao-min);
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  font-family: var(--fonte-principal);
+  color: var(--cor-texto);
+  background-color: var(--cor-superficie);
+  border: 1.5px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+}
+
+.area-grafico-placeholder {
+  min-height: 220px;
+  border: 1.5px dashed var(--cor-borda);
+  border-radius: var(--raio-borda);
+  background-color: var(--cor-fundo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--espaco-md);
+  color: var(--cor-texto-suave);
+}

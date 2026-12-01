@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaRoutes — Painel do Gestor</title>
+  <link rel="stylesheet" href="../base/styles/theme.css" />
+  <link rel="stylesheet" href="painel.css" />
+  <style>
+    .tabela-wrap {
+      overflow-x: auto;
+    }
+
+    .tabela-coletas {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .tabela-coletas th,
+    .tabela-coletas td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--cor-borda);
+    }
+
+    .tabela-coletas th {
+      background-color: var(--cor-primaria-clara);
+      color: var(--cor-primaria-escura);
+      font-weight: 700;
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-realizada {
+      background-color: #e6f4ea;
+      color: var(--cor-sucesso);
+    }
+
+    .badge-pendente {
+      background-color: #fef3c7;
+      color: var(--cor-alerta);
+    }
+  </style>
+</head>
+<body>
+  <header class="painel-topo">
+    <div class="painel-marca">
+      <h1>AquaRoutes • Painel do Gestor</h1>
+      <span class="painel-selo">DADOS DEMO</span>
+    </div>
+
+    <div class="painel-acoes-topo">
+      <button type="button" id="btn-voltar-home" class="btn btn-topo-claro">
+        Tela inicial
+      </button>
+      <button type="button" id="btn-sair-painel" class="btn btn-topo-claro">
+        Sair
+      </button>
+    </div>
+  </header>
+
+  <main class="painel-container">
+    <section class="painel-boas-vindas" aria-live="polite">
+      <h2 id="painel-saudacao">Visão Geral da Operação</h2>
+      <p id="painel-subtitulo">
+        Acompanhamento demonstrativo de coletas e pontos monitorados — dados fictícios para teste.
+      </p>
+    </section>
+
+    <section class="grid-kpis" aria-label="Indicadores principais">
+      <article class="cartao-kpi realizadas">
+        <span class="rotulo">Coletas realizadas</span>
+        <strong id="kpi-realizadas" class="valor">0</strong>
+        <span class="detalhe">Registradas no período selecionado</span>
+      </article>
+
+      <article class="cartao-kpi pendentes">
+        <span class="rotulo">Coletas pendentes</span>
+        <strong id="kpi-pendentes" class="valor">0</strong>
+        <span class="detalhe">Aguardando execução em campo</span>
+      </article>
+
+      <article class="cartao-kpi">
+        <span class="rotulo">Pontos ativos</span>
+        <strong id="kpi-pontos" class="valor">0</strong>
+        <span class="detalhe">Locais de coleta monitorados</span>
+      </article>
+    </section>
+
+    <section class="secao-bloco" aria-label="Filtros do painel">
+      <h3>Filtros</h3>
+      <div class="filtros-grid">
+        <div class="filtro-campo">
+          <label for="filtro-status">Status da coleta</label>
+          <select id="filtro-status">
+            <option value="todos">Todos</option>
+            <option value="realizada">Realizadas</option>
+            <option value="pendente">Pendentes</option>
+          </select>
+        </div>
+
+        <div class="filtro-campo">
+          <label for="filtro-responsavel">Responsável</label>
+          <select id="filtro-responsavel">
+            <option value="todos">Todos os responsáveis</option>
+            <option value="Ana">Ana</option>
+            <option value="Carlos">Carlos</option>
+          </select>
+        </div>
+
+        <div class="filtro-campo">
+          <label for="filtro-busca">Buscar ponto ou rota</label>
+          <input
+            id="filtro-busca"
+            type="text"
+            placeholder="Ex.: Estação Norte, Rota 02..."
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="secao-bloco" aria-label="Gráfico de desempenho">
+      <h3>Gráfico de Coletas (Realizadas x Pendentes)</h3>
+      <div id="area-grafico" class="area-grafico-placeholder">
+        <strong>Área reservada para gráfico</strong>
+        <span>Será alimentada pelos dados filtrados em <code>painel.js</code>.</span>
+      </div>
+    </section>
+
+    <section class="secao-bloco" aria-label="Lista de coletas">
+      <h3>Pontos e Rotas Monitoradas</h3>
+      <div class="tabela-wrap">
+        <table class="tabela-coletas">
+          <thead>
+            <tr>
+              <th>Ponto / Rota</th>
+              <th>Responsável</th>
+              <th>Status</th>
+              <th>Horário / Referência</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-tabela-coletas"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../base/js/auth-demo.js"></script>
+  <script src="painel.js"></script>
+</body>
+</html>
