@@ -75,6 +75,8 @@ function inicializarPainel() {
   const filtroResponsavel = document.getElementById("filtro-responsavel");
   const filtroBusca = document.getElementById("filtro-busca");
 
+  prepararEstruturaGrafico();
+
   function aplicarFiltros() {
     const statusSelecionado = filtroStatus ? filtroStatus.value : "todos";
     const responsavelSelecionado = filtroResponsavel ? filtroResponsavel.value : "todos";
@@ -145,42 +147,79 @@ function atualizarTabela(lista) {
     .join("");
 }
 
-function atualizarGrafico(lista) {
+function prepararEstruturaGrafico() {
   const area = document.getElementById("area-grafico");
   if (!area) return;
-
-  const realizadas = lista.filter((item) => item.status === "realizada").length;
-  const pendentes = lista.filter((item) => item.status === "pendente").length;
-  const total = Math.max(realizadas + pendentes, 1);
-
-  const percRealizadas = Math.round((realizadas / total) * 100);
-  const percPendentes = Math.round((pendentes / total) * 100);
 
   area.style.display = "block";
   area.style.textAlign = "left";
   area.innerHTML = `
-    <div style="display:flex; flex-direction:column; gap:14px; width:100%;">
+    <div style="display:flex; flex-direction:column; gap:16px; width:100%;">
       <div>
-        <div style="display:flex; justify-content:space-between; margin-bottom:4px; font-weight:600; color:var(--cor-texto);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-weight:700; color:var(--cor-texto);">
           <span>Realizadas</span>
-          <span>${realizadas} (${percRealizadas}%)</span>
+          <span id="grafico-texto-realizadas">0 (0%)</span>
         </div>
-        <div style="height:18px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
-          <div style="width:${percRealizadas}%; height:100%; background:var(--cor-sucesso);"></div>
+        <div style="height:22px; background:rgba(226, 232, 240, 0.85); border-radius:999px; overflow:hidden; box-shadow:inset 0 1px 3px rgba(15, 23, 42, 0.1);">
+          <div
+            id="barra-grafico-realizadas"
+            style="
+              width:0%;
+              height:100%;
+              border-radius:999px;
+              background:linear-gradient(90deg, #10b981 0%, #06b6d4 100%);
+              box-shadow:0 0 14px rgba(16, 185, 129, 0.35);
+              transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            "
+          ></div>
         </div>
       </div>
 
       <div>
-        <div style="display:flex; justify-content:space-between; margin-bottom:4px; font-weight:600; color:var(--cor-texto);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-weight:700; color:var(--cor-texto);">
           <span>Pendentes</span>
-          <span>${pendentes} (${percPendentes}%)</span>
+          <span id="grafico-texto-pendentes">0 (0%)</span>
         </div>
-        <div style="height:18px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
-          <div style="width:${percPendentes}%; height:100%; background:var(--cor-alerta);"></div>
+        <div style="height:22px; background:rgba(226, 232, 240, 0.85); border-radius:999px; overflow:hidden; box-shadow:inset 0 1px 3px rgba(15, 23, 42, 0.1);">
+          <div
+            id="barra-grafico-pendentes"
+            style="
+              width:0%;
+              height:100%;
+              border-radius:999px;
+              background:linear-gradient(90deg, #f59e0b 0%, #f97316 55%, #ec4899 100%);
+              box-shadow:0 0 14px rgba(245, 158, 11, 0.35);
+              transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            "
+          ></div>
         </div>
       </div>
     </div>
   `;
+}
+
+function atualizarGrafico(lista) {
+  const barraRealizadas = document.getElementById("barra-grafico-realizadas");
+  const barraPendentes = document.getElementById("barra-grafico-pendentes");
+  const textoRealizadas = document.getElementById("grafico-texto-realizadas");
+  const textoPendentes = document.getElementById("grafico-texto-pendentes");
+
+  if (!barraRealizadas || !barraPendentes || !textoRealizadas || !textoPendentes) return;
+
+  const realizadas = lista.filter((item) => item.status === "realizada").length;
+  const pendentes = lista.filter((item) => item.status === "pendente").length;
+  const totalItem = realizadas + pendentes;
+
+  const percRealizadas = totalItem > 0 ? Math.round((realizadas / totalItem) * 100) : 0;
+  const percPendentes = totalItem > 0 ? Math.round((pendentes / totalItem) * 100) : 0;
+
+  textoRealizadas.textContent = `${realizadas} (${percRealizadas}%)`;
+  textoPendentes.textContent = `${pendentes} (${percPendentes}%)`;
+
+  requestAnimationFrame(() => {
+    barraRealizadas.style.width = `${percRealizadas}%`;
+    barraPendentes.style.width = `${percPendentes}%`;
+  });
 }
 
 document.addEventListener("DOMContentLoaded", inicializarPainel);

@@ -1,0 +1,282 @@
+/* Estilos das telas Base (Login e Home) - AquaRoutes Tech (Pessoa 1) */
+.tela-base-topo {
+  background: var(--gradiente-topo);
+  color: #ffffff;
+  padding: var(--espaco-md) var(--espaco-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-sm);
+  flex-wrap: wrap;
+  box-shadow: 0 8px 24px rgba(8, 47, 73, 0.24);
+  border-bottom: 2px solid rgba(34, 211, 238, 0.45);
+}
+
+.tela-base-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tela-base-marca h1,
+.tela-base-marca span.marca-titulo {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.selo-tech {
+  background: linear-gradient(90deg, #22d3ee, #818cf8);
+  color: #082f49;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.5);
+}
+
+.login-wrapper {
+  min-height: calc(100vh - 68px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaco-lg) var(--espaco-md);
+}
+
+.cartao-login {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 460px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  padding: 26px;
+  box-shadow: var(--sombra-card);
+}
+
+.cartao-login::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--gradiente-acento);
+}
+
+.cartao-login h2 {
+  margin: 4px 0 6px;
+  font-size: 1.45rem;
+  background: var(--gradiente-topo);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cartao-login .subtitulo-login {
+  margin: 0 0 20px;
+  color: var(--cor-texto-suave);
+  font-size: 0.94rem;
+}
+
+.campo-grupo {
+  margin-bottom: 16px;
+}
+
+.campo-grupo label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--cor-primaria-escura);
+  margin-bottom: 6px;
+}
+
+.campo-grupo input {
+  width: 100%;
+  min-height: var(--altura-botao-min);
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  font-family: var(--fonte-principal);
+  color: var(--cor-texto);
+  background-color: #f8fafc;
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.campo-grupo input:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--cor-ciano-tech);
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.18);
+}
+
+.btn-primario-tech {
+  width: 100%;
+  background: var(--gradiente-acento);
+  color: #ffffff;
+  font-size: 1rem;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28);
+}
+
+.btn-primario-tech:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-hover);
+}
+
+.atalhos-demo {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--cor-borda);
+}
+
+.atalhos-demo p {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cor-texto-suave);
+}
+
+.atalhos-lista {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-atalho {
+  flex: 1 1 auto;
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  background: linear-gradient(135deg, #e0f2fe 0%, #eef2ff 100%);
+  color: var(--cor-primaria-escura);
+  border: 1px solid var(--cor-borda);
+}
+
+.btn-atalho:hover {
+  background: linear-gradient(135deg, #cffafe 0%, #e0e7ff 100%);
+  border-color: var(--cor-ciano-tech);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(6, 182, 212, 0.2);
+}
+
+.mensagem-erro {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Estilos da Home (Operação em Campo) */
+.home-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--espaco-lg) var(--espaco-md);
+}
+
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #ffffff 0%, #ecfeff 60%, #eef2ff 100%);
+  border: 1px solid var(--cor-borda);
+  border-left: 6px solid var(--cor-ciano-tech);
+  border-radius: var(--raio-borda);
+  padding: 22px var(--espaco-lg);
+  margin-bottom: var(--espaco-lg);
+  box-shadow: var(--sombra-card);
+}
+
+.home-hero h2 {
+  margin: 0 0 6px;
+  font-size: 1.45rem;
+  background: var(--gradiente-topo);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.home-hero p {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espaco-md);
+  margin-bottom: var(--espaco-lg);
+}
+
+.home-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  padding: 18px;
+  box-shadow: var(--sombra-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.home-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradiente-acento);
+}
+
+.home-card.destaque-verde::before {
+  background: linear-gradient(90deg, #10b981, #06b6d4);
+}
+
+.home-card.destaque-ambar::before {
+  background: linear-gradient(90deg, #f59e0b, #f97316);
+}
+
+.home-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-hover);
+  border-color: #67e8f9;
+}
+
+.home-card .card-rotulo {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cor-texto-suave);
+  margin-bottom: 6px;
+}
+
+.home-card .card-valor {
+  display: block;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--cor-primaria);
+}
+
+.home-card.destaque-verde .card-valor {
+  color: var(--cor-esmeralda-tech);
+}
+
+.home-card.destaque-ambar .card-valor {
+  color: var(--cor-ambar-tech);
+}
+
+.home-acoes {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}

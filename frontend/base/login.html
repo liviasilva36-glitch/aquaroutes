@@ -3,178 +3,83 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AquaRoutes — Acesso Demonstrativo</title>
+  <title>AquaRoutes — Acesso ao Sistema</title>
   <link rel="stylesheet" href="styles/theme.css" />
-  <style>
-    .login-container {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--espaco-md);
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 420px;
-      background-color: var(--cor-superficie);
-      border: 1px solid var(--cor-borda);
-      border-radius: var(--raio-borda);
-      padding: var(--espaco-lg);
-      box-shadow: 0 8px 24px rgba(1, 87, 155, 0.08);
-    }
-
-    .login-badge {
-      display: inline-block;
-      background-color: var(--cor-primaria-clara);
-      color: var(--cor-primaria-escura);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: var(--espaco-sm);
-    }
-
-    .login-titulo {
-      margin: 0 0 6px;
-      font-size: var(--tamanho-titulo);
-      color: var(--cor-primaria-escura);
-    }
-
-    .login-subtitulo {
-      margin: 0 0 var(--espaco-md);
-      color: var(--cor-texto-suave);
-      font-size: 0.95rem;
-    }
-
-    .campo-grupo {
-      margin-bottom: var(--espaco-md);
-    }
-
-    .campo-grupo label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--cor-texto);
-    }
-
-    .campo-grupo input {
-      width: 100%;
-      min-height: var(--altura-botao-min);
-      padding: 10px 14px;
-      font-size: 1rem;
-      font-family: var(--fonte-principal);
-      color: var(--cor-texto);
-      background-color: var(--cor-superficie);
-      border: 1.5px solid var(--cor-borda);
-      border-radius: var(--raio-borda);
-    }
-
-    .campo-grupo input:focus {
-      outline: none;
-      border-color: var(--cor-primaria);
-      box-shadow: 0 0 0 3px rgba(2, 119, 189, 0.16);
-    }
-
-    .btn-entrar {
-      width: 100%;
-      background-color: var(--cor-primaria);
-      color: #ffffff;
-    }
-
-    .btn-entrar:hover {
-      background-color: var(--cor-primaria-escura);
-    }
-
-    .mensagem-erro {
-      display: none;
-      margin-top: var(--espaco-md);
-      padding: 10px 12px;
-      border-radius: var(--raio-borda);
-      background-color: #fdecea;
-      color: var(--cor-erro);
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    .atalhos-demo {
-      margin-top: var(--espaco-lg);
-      padding-top: var(--espaco-md);
-      border-top: 1px solid var(--cor-borda);
-    }
-
-    .atalhos-demo p {
-      margin: 0 0 10px;
-      font-size: 0.88rem;
-      color: var(--cor-texto-suave);
-      font-weight: 600;
-    }
-
-    .atalhos-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    .btn-atalho {
-      width: 100%;
-      text-align: left;
-      background-color: var(--cor-primaria-clara);
-      color: var(--cor-primaria-escura);
-      font-size: 0.92rem;
-    }
-
-    .btn-atalho:hover {
-      background-color: #cbe9fa;
-    }
-  </style>
+  <link rel="stylesheet" href="styles/base-telas.css" />
 </head>
 <body>
-  <main class="login-container">
-    <section class="login-card" aria-labelledby="titulo-login">
-      <span class="login-badge">AMBIENTE DEMONSTRATIVO</span>
-      <h1 id="titulo-login" class="login-titulo">AquaRoutes</h1>
-      <p class="login-subtitulo">Acesse com uma conta fictícia para testar o fluxo de campo ou o painel.</p>
+  <header class="tela-base-topo">
+    <div class="tela-base-marca">
+      <h1>AquaRoutes</h1>
+      <span class="selo-tech">DADOS DEMO</span>
+    </div>
+  </header>
 
-      <form id="form-login-demo" novalidate>
+  <main class="login-wrapper">
+    <section class="cartao-login" aria-labelledby="titulo-login">
+      <h2 id="titulo-login">Entrar na Plataforma</h2>
+      <p class="subtitulo-login">
+        Controle e mapeamento de coletas de água — ambiente demonstrativo.
+      </p>
+
+      <form id="form-login" novalidate>
         <div class="campo-grupo">
-          <label for="email">E-mail</label>
+          <label for="email-usuario">E-mail</label>
           <input
-            id="email"
+            id="email-usuario"
             name="email"
             type="email"
             placeholder="ex.: ana.demo@aquaroutes.local"
+            autocomplete="username"
             required
           />
         </div>
 
         <div class="campo-grupo">
-          <label for="senha">Senha</label>
+          <label for="senha-usuario">Senha</label>
           <input
-            id="senha"
+            id="senha-usuario"
             name="senha"
             type="password"
-            placeholder="Digite a senha de teste"
+            placeholder="Digite sua senha demo"
+            autocomplete="current-password"
             required
           />
         </div>
 
-        <button type="submit" class="btn btn-entrar">Entrar</button>
+        <button type="submit" class="btn btn-primario-tech">
+          Entrar
+        </button>
 
-        <div id="mensagem-erro" class="mensagem-erro" role="alert"></div>
+        <div id="mensagem-erro-login" class="mensagem-erro" role="alert" hidden></div>
       </form>
 
-      <div class="atalhos-demo">
-        <p>Preenchimento rápido (dados fictícios):</p>
-        <div class="atalhos-grid">
-          <button type="button" class="btn btn-atalho" data-email="ana.demo@aquaroutes.local" data-senha="demo123">
-            Ana — Funcionária (app de campo)
+      <div class="atalhos-demo" aria-label="Atalhos de usuários demonstrativos">
+        <p>Atalhos rápidos (dados fictícios):</p>
+        <div class="atalhos-lista">
+          <button
+            type="button"
+            class="btn btn-atalho"
+            data-atalho-email="ana.demo@aquaroutes.local"
+            data-atalho-senha="demo123"
+          >
+            Ana (Campo)
           </button>
-          <button type="button" class="btn btn-atalho" data-email="carlos.demo@aquaroutes.local" data-senha="demo123">
-            Carlos — Funcionário (app de campo)
+          <button
+            type="button"
+            class="btn btn-atalho"
+            data-atalho-email="carlos.demo@aquaroutes.local"
+            data-atalho-senha="demo123"
+          >
+            Carlos (Campo)
           </button>
-          <button type="button" class="btn btn-atalho" data-email="marina.demo@aquaroutes.local" data-senha="demo123">
-            Marina — Gestora (painel)
+          <button
+            type="button"
+            class="btn btn-atalho"
+            data-atalho-email="marina.demo@aquaroutes.local"
+            data-atalho-senha="demo123"
+          >
+            Marina (Gestora)
           </button>
         </div>
       </div>
@@ -182,56 +87,5 @@
   </main>
 
   <script src="js/auth-demo.js"></script>
-  <script>
-    const form = document.getElementById("form-login-demo");
-    const emailInput = document.getElementById("email");
-    const senhaInput = document.getElementById("senha");
-    const erroBox = document.getElementById("mensagem-erro");
-
-    function mostrarErro(texto) {
-      erroBox.textContent = texto;
-      erroBox.style.display = "block";
-    }
-
-    function limparErro() {
-      erroBox.textContent = "";
-      erroBox.style.display = "none";
-    }
-
-    // Se já houver sessão ativa na aba, encaminha direto
-    const sessaoExistente = window.AquaAuthDemo.obterSessaoDemo();
-    if (sessaoExistente) {
-      window.AquaAuthDemo.redirecionarPorPerfil(sessaoExistente);
-    }
-
-    form.addEventListener("submit", async (evento) => {
-      evento.preventDefault();
-      limparErro();
-
-      const email = emailInput.value;
-      const senha = senhaInput.value;
-
-      if (!email.trim() || !senha.trim()) {
-        mostrarErro("Preencha o e-mail e a senha de demonstração.");
-        return;
-      }
-
-      try {
-        const sessao = await window.AquaAuthDemo.entrarComCredenciaisDemo(email, senha);
-        window.AquaAuthDemo.redirecionarPorPerfil(sessao);
-      } catch (erro) {
-        mostrarErro(erro.message || "Falha ao entrar no modo demonstrativo.");
-      }
-    });
-
-    document.querySelectorAll(".btn-atalho").forEach((botao) => {
-      botao.addEventListener("click", () => {
-        limparErro();
-        emailInput.value = botao.dataset.email || "";
-        senhaInput.value = botao.dataset.senha || "";
-        emailInput.focus();
-      });
-    });
-  </script>
 </body>
 </html>
