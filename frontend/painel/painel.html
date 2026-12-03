@@ -6,149 +6,109 @@
   <title>AquaRoutes — Painel do Gestor</title>
   <link rel="stylesheet" href="../base/styles/theme.css" />
   <link rel="stylesheet" href="painel.css" />
-  <style>
-    .tabela-wrap {
-      overflow-x: auto;
-    }
-
-    .tabela-coletas {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.95rem;
-    }
-
-    .tabela-coletas th,
-    .tabela-coletas td {
-      padding: 10px 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--cor-borda);
-    }
-
-    .tabela-coletas th {
-      background-color: var(--cor-primaria-clara);
-      color: var(--cor-primaria-escura);
-      font-weight: 700;
-    }
-
-    .badge-status {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .badge-realizada {
-      background-color: #e6f4ea;
-      color: var(--cor-sucesso);
-    }
-
-    .badge-pendente {
-      background-color: #fef3c7;
-      color: var(--cor-alerta);
-    }
-  </style>
 </head>
 <body>
   <header class="painel-topo">
     <div class="painel-marca">
-      <h1>AquaRoutes • Painel do Gestor</h1>
-      <span class="painel-selo">DADOS DEMO</span>
+      <span class="marca-titulo">AquaRoutes • Gestão</span>
+      <span class="painel-selo-tech">TELEMETRIA & CAMPO</span>
     </div>
 
     <div class="painel-acoes-topo">
-      <button type="button" id="btn-voltar-home" class="btn btn-topo-claro">
-        Tela inicial
-      </button>
-      <button type="button" id="btn-sair-painel" class="btn btn-topo-claro">
+      <a href="../base/home.html" class="btn btn-atalho">
+        Ir para Campo
+      </a>
+      <button type="button" id="btn-sair-painel" class="btn btn-atalho">
         Sair
       </button>
     </div>
   </header>
 
   <main class="painel-container">
-    <section class="painel-boas-vindas" aria-live="polite">
-      <h2 id="painel-saudacao">Visão Geral da Operação</h2>
-      <p id="painel-subtitulo">
-        Acompanhamento demonstrativo de coletas e pontos monitorados — dados fictícios para teste.
+    <section class="painel-hero" aria-live="polite">
+      <h2 id="painel-saudacao">Painel do Gestor</h2>
+      <p>
+        Monitoramento de coletas por etapa da rede (Captação, ETA, Reservatórios e Rede de Distribuição), tipo de amostra e parâmetros operacionais.
       </p>
     </section>
 
-    <section class="grid-kpis" aria-label="Indicadores principais">
-      <article class="cartao-kpi realizadas">
-        <span class="rotulo">Coletas realizadas</span>
-        <strong id="kpi-realizadas" class="valor">0</strong>
-        <span class="detalhe">Registradas no período selecionado</span>
+    <section class="painel-kpis" aria-label="Indicadores de coleta">
+      <article class="painel-kpi-card destaque-verde">
+        <span class="painel-kpi-rotulo">Fichas registadas</span>
+        <strong id="kpi-total-coletas" class="painel-kpi-valor">0</strong>
       </article>
 
-      <article class="cartao-kpi pendentes">
-        <span class="rotulo">Coletas pendentes</span>
-        <strong id="kpi-pendentes" class="valor">0</strong>
-        <span class="detalhe">Aguardando execução em campo</span>
+      <article class="painel-kpi-card">
+        <span class="painel-kpi-rotulo">Exibidas no filtro</span>
+        <strong id="kpi-filtradas" class="painel-kpi-valor">0</strong>
       </article>
 
-      <article class="cartao-kpi">
-        <span class="rotulo">Pontos ativos</span>
-        <strong id="kpi-pontos" class="valor">0</strong>
-        <span class="detalhe">Locais de coleta monitorados</span>
+      <article class="painel-kpi-card destaque-ambar">
+        <span class="painel-kpi-rotulo">Etapas com registo</span>
+        <strong id="kpi-etapas-ativas" class="painel-kpi-valor">0</strong>
       </article>
     </section>
 
-    <section class="secao-bloco" aria-label="Filtros do painel">
-      <h3>Filtros</h3>
-      <div class="filtros-grid">
-        <div class="filtro-campo">
-          <label for="filtro-status">Status da coleta</label>
-          <select id="filtro-status">
-            <option value="todos">Todos</option>
-            <option value="realizada">Realizadas</option>
-            <option value="pendente">Pendentes</option>
-          </select>
-        </div>
+    <section class="painel-filtros" aria-label="Filtros de consulta">
+      <h3 class="painel-filtros__titulo">Filtrar por Etapa da Rede</h3>
+      <div id="painel-botoes-etapa" class="painel-etapas-lista"></div>
 
-        <div class="filtro-campo">
-          <label for="filtro-responsavel">Responsável</label>
-          <select id="filtro-responsavel">
-            <option value="todos">Todos os responsáveis</option>
-            <option value="Ana">Ana</option>
-            <option value="Carlos">Carlos</option>
-          </select>
-        </div>
+      <div class="painel-filtros-grid">
+        <select id="filtro-tipo-amostra" class="painel-controle" aria-label="Filtrar por tipo de amostra">
+          <option value="">Todos os tipos de amostra</option>
+          <option value="Agua Bruta">Água Bruta</option>
+          <option value="Agua Tratada">Água Tratada</option>
+        </select>
 
-        <div class="filtro-campo">
-          <label for="filtro-busca">Buscar ponto ou rota</label>
-          <input
-            id="filtro-busca"
-            type="text"
-            placeholder="Ex.: Estação Norte, Rota 02..."
-          />
-        </div>
+        <input
+          id="filtro-busca"
+          type="search"
+          class="painel-controle"
+          placeholder="Buscar por código do ponto, município, SAA ou coletor..."
+          aria-label="Buscar coletas"
+        />
       </div>
     </section>
 
-    <section class="secao-bloco" aria-label="Gráfico de desempenho">
-      <h3>Gráfico de Coletas (Realizadas x Pendentes)</h3>
-      <div id="area-grafico" class="area-grafico-placeholder">
-        <strong>Área reservada para gráfico</strong>
-        <span>Será alimentada pelos dados filtrados em <code>painel.js</code>.</span>
+    <section class="painel-secao" aria-label="Registros de coleta">
+      <div class="painel-secao__cabecalho">
+        <h3 class="painel-secao__titulo">Fichas de Coleta Registadas</h3>
+        <div class="painel-acoes-topo">
+          <button type="button" id="btn-limpar-filtros" class="btn btn-atalho">
+            Limpar Filtros
+          </button>
+          <button type="button" id="btn-resetar-demo" class="btn btn-atalho">
+            Repor Dados Demo
+          </button>
+        </div>
       </div>
-    </section>
 
-    <section class="secao-bloco" aria-label="Lista de coletas">
-      <h3>Pontos e Rotas Monitoradas</h3>
-      <div class="tabela-wrap">
-        <table class="tabela-coletas">
+      <div class="painel-tabela-wrapper">
+        <table class="painel-tabela">
           <thead>
             <tr>
-              <th>Ponto / Rota</th>
-              <th>Responsável</th>
-              <th>Status</th>
-              <th>Horário / Referência</th>
+              <th>Ponto</th>
+              <th>Etapa</th>
+              <th>Subtipo</th>
+              <th>Amostra</th>
+              <th>Município</th>
+              <th>Data / Hora</th>
+              <th>Cloro</th>
+              <th>Turbidez</th>
+              <th>pH</th>
+              <th>Temp. Água</th>
+              <th>Flúor</th>
+              <th>Frascos</th>
+              <th>Coletor</th>
             </tr>
           </thead>
-          <tbody id="corpo-tabela-coletas"></tbody>
+          <tbody id="painel-tabela-corpo"></tbody>
         </table>
       </div>
+
+      <p id="painel-estado-vazio" class="painel-vazio" hidden>
+        Nenhuma ficha de coleta encontrada para os filtros selecionados.
+      </p>
     </section>
   </main>
 

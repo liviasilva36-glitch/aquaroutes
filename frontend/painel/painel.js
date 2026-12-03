@@ -1,225 +1,349 @@
-// Lógica demonstrativa do Painel do Gestor - AquaRoutes (Pessoa 1)
-const COLETAS_DEMO = [
+const CHAVE_COLETAS_DEMO = "aquaroutes_coletas_demo";
+
+const ETAPAS_OFICIAIS = [
+  "Todas",
+  "Captacao",
+  "ETA",
+  "Reservatorios",
+  "Rede de Distribuicao"
+];
+
+const ROTULOS_ETAPAS = {
+  Captacao: "Captação",
+  ETA: "ETA",
+  Reservatorios: "Reservatórios",
+  "Rede de Distribuicao": "Rede de Distribuição"
+};
+
+const COLETAS_INICIAIS_DEMO = [
   {
-    id: "col-01",
-    ponto: "Estação Norte — Captação 01",
-    responsavel: "Ana",
-    status: "realizada",
-    referencia: "Hoje, 08:15"
+    id: "COL-DEMO-01",
+    etapa_rede: "Captacao",
+    subtipo_ponto: "Rio",
+    codigo_ponto: "PT-CAP-001",
+    municipio_localidade: "Natal",
+    saa: "SAA Central",
+    setor_pressao: "Captação Norte",
+    endereco_referencia: "Estação de Captação Principal",
+    data_coleta: "2026-12-03",
+    hora_coleta: "07:30",
+    tipo_amostra: "Agua Bruta",
+    motivo_coleta: "Rotina",
+    condicoes_climaticas: "Sol",
+    cloro_residual_livre_mg_l: "0.00",
+    turbidez_ut: "8.4",
+    ph: "7.1",
+    temperatura_agua_c: "26.5",
+    fluor_mg_l: null,
+    observacoes_campo: "Amostra de água bruta coletada no ponto de captação.",
+    frascos: ["Fisico-Quimico", "Microbiologico (tiossulfato)"],
+    temperatura_caixa_termica_c: "4.0",
+    coletor_responsavel: "Técnico de Campo Demo"
   },
   {
-    id: "col-02",
-    ponto: "Reservatório Central — Rota 02",
-    responsavel: "Carlos",
-    status: "realizada",
-    referencia: "Hoje, 09:05"
+    id: "COL-DEMO-02",
+    etapa_rede: "ETA",
+    subtipo_ponto: "Saida do Tratamento",
+    codigo_ponto: "PT-ETA-002",
+    municipio_localidade: "Natal",
+    saa: "SAA Central",
+    setor_pressao: "Saída ETA",
+    endereco_referencia: "Saída dos tanques de tratamento",
+    data_coleta: "2026-12-03",
+    hora_coleta: "08:45",
+    tipo_amostra: "Agua Tratada",
+    motivo_coleta: "Rotina",
+    condicoes_climaticas: "Sol",
+    cloro_residual_livre_mg_l: "1.45",
+    turbidez_ut: "0.42",
+    ph: "7.4",
+    temperatura_agua_c: "25.8",
+    fluor_mg_l: "0.78",
+    observacoes_campo: "Parâmetros dentro da rotina operacional.",
+    frascos: ["Fisico-Quimico", "Microbiologico (tiossulfato)"],
+    temperatura_caixa_termica_c: "3.8",
+    coletor_responsavel: "Técnico de Campo Demo"
   },
   {
-    id: "col-03",
-    ponto: "Ponto Leste — Hidrante 04",
-    responsavel: "Ana",
-    status: "pendente",
-    referencia: "Previsto 11:00"
+    id: "COL-DEMO-03",
+    etapa_rede: "Reservatorios",
+    subtipo_ponto: "Reservatorio de Bairro",
+    codigo_ponto: "PT-RES-005",
+    municipio_localidade: "Natal",
+    saa: "SAA Central",
+    setor_pressao: "Zona Leste",
+    endereco_referencia: "Reservatório apoiado do bairro",
+    data_coleta: "2026-12-03",
+    hora_coleta: "10:10",
+    tipo_amostra: "Agua Tratada",
+    motivo_coleta: "Rotina",
+    condicoes_climaticas: "Nublado",
+    cloro_residual_livre_mg_l: "1.10",
+    turbidez_ut: "0.55",
+    ph: "7.3",
+    temperatura_agua_c: "26.2",
+    fluor_mg_l: "0.75",
+    observacoes_campo: "Nível estável no reservatório.",
+    frascos: ["Microbiologico (tiossulfato)"],
+    temperatura_caixa_termica_c: "4.1",
+    coletor_responsavel: "Técnico de Campo Demo"
   },
   {
-    id: "col-04",
-    ponto: "Estação Sul — Válvula 07",
-    responsavel: "Carlos",
-    status: "pendente",
-    referencia: "Previsto 13:30"
-  },
-  {
-    id: "col-05",
-    ponto: "Ponto Oeste — Rota 05",
-    responsavel: "Ana",
-    status: "pendente",
-    referencia: "Previsto 15:00"
-  },
-  {
-    id: "col-06",
-    ponto: "Reservatório Litoral — Amostra 02",
-    responsavel: "Carlos",
-    status: "realizada",
-    referencia: "Hoje, 07:40"
+    id: "COL-DEMO-04",
+    etapa_rede: "Rede de Distribuicao",
+    subtipo_ponto: "Torneira de Coleta Propria",
+    codigo_ponto: "PT-RD-014",
+    municipio_localidade: "Natal",
+    saa: "SAA Central",
+    setor_pressao: "Zona Sul",
+    endereco_referencia: "Torneira de coleta própria antes do reservatório",
+    data_coleta: "2026-12-03",
+    hora_coleta: "11:20",
+    tipo_amostra: "Agua Tratada",
+    motivo_coleta: "Reclamacao",
+    condicoes_climaticas: "Chuva",
+    cloro_residual_livre_mg_l: "0.85",
+    turbidez_ut: "0.68",
+    ph: "7.2",
+    temperatura_agua_c: "25.4",
+    fluor_mg_l: "0.72",
+    observacoes_campo: "Coleta feita na torneira própria da rede antes do cavalete/reservatório.",
+    frascos: ["Fisico-Quimico", "Microbiologico (tiossulfato)", "Metais / Outros"],
+    temperatura_caixa_termica_c: "4.0",
+    coletor_responsavel: "Técnico de Campo Demo"
   }
 ];
 
-function inicializarPainel() {
-  const sessao = window.AquaAuthDemo ? window.AquaAuthDemo.obterSessaoDemo() : null;
+let estadoPainel = {
+  etapaAtiva: "Todas",
+  tipoAmostra: "",
+  busca: ""
+};
 
+function salvarColetasDemo(coletas) {
+  localStorage.setItem(CHAVE_COLETAS_DEMO, JSON.stringify(coletas));
+}
+
+function lerColetasDemo() {
+  try {
+    const bruto = localStorage.getItem(CHAVE_COLETAS_DEMO);
+    if (bruto === null) {
+      const iniciais = COLETAS_INICIAIS_DEMO.map((item) => ({
+        ...item,
+        frascos: Array.isArray(item.frascos) ? [...item.frascos] : []
+      }));
+      salvarColetasDemo(iniciais);
+      return iniciais;
+    }
+    const lista = JSON.parse(bruto);
+    return Array.isArray(lista) ? lista : [];
+  } catch (erro) {
+    console.error("Erro ao ler coletas do localStorage:", erro);
+    return [];
+  }
+}
+
+function reporColetasDemo() {
+  const iniciais = COLETAS_INICIAIS_DEMO.map((item) => ({
+    ...item,
+    frascos: Array.isArray(item.frascos) ? [...item.frascos] : []
+  }));
+  salvarColetasDemo(iniciais);
+  renderizarPainel();
+}
+
+function formatarEtapa(etapa) {
+  return ROTULOS_ETAPAS[etapa] || etapa || "Não informada";
+}
+
+function formatarValor(valor, sufixo = "") {
+  if (valor === null || valor === undefined || valor === "") {
+    return "—";
+  }
+  return sufixo ? `${valor} ${sufixo}` : String(valor);
+}
+
+function escaparHtml(texto) {
+  const elemento = document.createElement("div");
+  elemento.textContent = String(texto ?? "");
+  return elemento.innerHTML;
+}
+
+function filtrarColetas(coletas) {
+  return coletas.filter((item) => {
+    const bateEtapa =
+      estadoPainel.etapaAtiva === "Todas" ||
+      item.etapa_rede === estadoPainel.etapaAtiva;
+
+    const bateTipo =
+      !estadoPainel.tipoAmostra ||
+      item.tipo_amostra === estadoPainel.tipoAmostra;
+
+    const termo = estadoPainel.busca.trim().toLowerCase();
+    const textoBusca = [
+      item.id,
+      item.codigo_ponto,
+      item.municipio_localidade,
+      item.saa,
+      item.subtipo_ponto,
+      item.coletor_responsavel
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+
+    const bateBusca = !termo || textoBusca.includes(termo);
+
+    return bateEtapa && bateTipo && bateBusca;
+  });
+}
+
+function atualizarKpis(todasColetas, filtradas) {
+  const elTotal = document.getElementById("kpi-total-coletas");
+  const elFiltradas = document.getElementById("kpi-filtradas");
+  const elEtapasAtivas = document.getElementById("kpi-etapas-ativas");
+
+  if (elTotal) {
+    elTotal.textContent = String(todasColetas.length);
+  }
+  if (elFiltradas) {
+    elFiltradas.textContent = String(filtradas.length);
+  }
+  if (elEtapasAtivas) {
+    const distintas = new Set(
+      todasColetas.map((c) => c.etapa_rede).filter(Boolean)
+    );
+    elEtapasAtivas.textContent = String(distintas.size);
+  }
+}
+
+function renderizarBotoesEtapa(coletas) {
+  const container = document.getElementById("painel-botoes-etapa");
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  ETAPAS_OFICIAIS.forEach((etapa) => {
+    const quantidade =
+      etapa === "Todas"
+        ? coletas.length
+        : coletas.filter((item) => item.etapa_rede === etapa).length;
+
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "filtro-etapa-btn";
+    const ativa = estadoPainel.etapaAtiva === etapa;
+    botao.classList.toggle("ativo", ativa);
+    botao.setAttribute("aria-pressed", String(ativa));
+    botao.textContent = `${formatarEtapa(etapa)} (${quantidade})`;
+
+    botao.addEventListener("click", () => {
+      estadoPainel.etapaAtiva = etapa;
+      renderizarPainel();
+    });
+
+    container.appendChild(botao);
+  });
+}
+
+function renderizarTabela(filtradas) {
+  const tbody = document.getElementById("painel-tabela-corpo");
+  const vazio = document.getElementById("painel-estado-vazio");
+  if (!tbody) return;
+
+  tbody.innerHTML = "";
+
+  if (!filtradas.length) {
+    if (vazio) vazio.hidden = false;
+    return;
+  }
+
+  if (vazio) vazio.hidden = true;
+
+  filtradas.forEach((item) => {
+    const tr = document.createElement("tr");
+    const frascosTexto =
+      Array.isArray(item.frascos) && item.frascos.length
+        ? item.frascos.join(", ")
+        : "—";
+
+    tr.innerHTML = `
+      <td><strong>${escaparHtml(item.codigo_ponto)}</strong></td>
+      <td><span class="badge-etapa">${escaparHtml(formatarEtapa(item.etapa_rede))}</span></td>
+      <td>${escaparHtml(formatarValor(item.subtipo_ponto))}</td>
+      <td>${escaparHtml(formatarValor(item.tipo_amostra))}</td>
+      <td>${escaparHtml(formatarValor(item.municipio_localidade))}</td>
+      <td>${escaparHtml(formatarValor(item.data_coleta))} ${escaparHtml(item.hora_coleta || "")}</td>
+      <td>${escaparHtml(formatarValor(item.cloro_residual_livre_mg_l, "mg/L"))}</td>
+      <td>${escaparHtml(formatarValor(item.turbidez_ut, "uT"))}</td>
+      <td>${escaparHtml(formatarValor(item.ph))}</td>
+      <td>${escaparHtml(formatarValor(item.temperatura_agua_c, "°C"))}</td>
+      <td>${escaparHtml(formatarValor(item.fluor_mg_l, "mg/L"))}</td>
+      <td>${escaparHtml(frascosTexto)}</td>
+      <td>${escaparHtml(formatarValor(item.coletor_responsavel))}</td>
+    `;
+
+    tbody.appendChild(tr);
+  });
+}
+
+function renderizarPainel() {
+  const todas = lerColetasDemo();
+  const filtradas = filtrarColetas(todas);
+
+  renderizarBotoesEtapa(todas);
+  atualizarKpis(todas, filtradas);
+  renderizarTabela(filtradas);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const sessao = window.AquaAuthDemo ? window.AquaAuthDemo.obterSessaoDemo() : null;
   if (!sessao) {
     window.location.href = "../base/login.html";
     return;
   }
 
-  const saudacaoEl = document.getElementById("painel-saudacao");
-  const subtituloEl = document.getElementById("painel-subtitulo");
-
-  if (saudacaoEl) {
-    saudacaoEl.textContent = `Olá, ${sessao.nome} — Visão Geral da Operação`;
+  const saudacao = document.getElementById("painel-saudacao");
+  if (saudacao) {
+    saudacao.textContent = `Painel do Gestor — ${sessao.nome}`;
   }
-  if (subtituloEl) {
-    subtituloEl.textContent =
-      `Perfil: ${sessao.perfil} • Dados demonstrativos (fictícios) para acompanhamento do painel.`;
-  }
-
-  document.getElementById("btn-voltar-home")?.addEventListener("click", () => {
-    window.location.href = "../base/home.html";
-  });
 
   document.getElementById("btn-sair-painel")?.addEventListener("click", () => {
     window.AquaAuthDemo.sairDemo("../base/login.html");
   });
 
-  const filtroStatus = document.getElementById("filtro-status");
-  const filtroResponsavel = document.getElementById("filtro-responsavel");
-  const filtroBusca = document.getElementById("filtro-busca");
-
-  prepararEstruturaGrafico();
-
-  function aplicarFiltros() {
-    const statusSelecionado = filtroStatus ? filtroStatus.value : "todos";
-    const responsavelSelecionado = filtroResponsavel ? filtroResponsavel.value : "todos";
-    const termoBusca = filtroBusca ? filtroBusca.value.trim().toLowerCase() : "";
-
-    const filtrados = COLETAS_DEMO.filter((item) => {
-      const bateStatus = statusSelecionado === "todos" || item.status === statusSelecionado;
-      const bateResponsavel =
-        responsavelSelecionado === "todos" || item.responsavel === responsavelSelecionado;
-      const bateBusca =
-        !termoBusca ||
-        item.ponto.toLowerCase().includes(termoBusca) ||
-        item.responsavel.toLowerCase().includes(termoBusca);
-
-      return bateStatus && bateResponsavel && bateBusca;
-    });
-
-    atualizarKpis(filtrados);
-    atualizarTabela(filtrados);
-    atualizarGrafico(filtrados);
-  }
-
-  filtroStatus?.addEventListener("change", aplicarFiltros);
-  filtroResponsavel?.addEventListener("change", aplicarFiltros);
-  filtroBusca?.addEventListener("input", aplicarFiltros);
-
-  aplicarFiltros();
-}
-
-function atualizarKpis(lista) {
-  const realizadas = lista.filter((item) => item.status === "realizada").length;
-  const pendentes = lista.filter((item) => item.status === "pendente").length;
-  const pontosAtivos = new Set(lista.map((item) => item.ponto)).size;
-
-  document.getElementById("kpi-realizadas").textContent = realizadas;
-  document.getElementById("kpi-pendentes").textContent = pendentes;
-  document.getElementById("kpi-pontos").textContent = pontosAtivos;
-}
-
-function atualizarTabela(lista) {
-  const corpo = document.getElementById("corpo-tabela-coletas");
-  if (!corpo) return;
-
-  if (lista.length === 0) {
-    corpo.innerHTML = `
-      <tr>
-        <td colspan="4">Nenhuma coleta encontrada para os filtros selecionados.</td>
-      </tr>
-    `;
-    return;
-  }
-
-  corpo.innerHTML = lista
-    .map((item) => {
-      const ehRealizada = item.status === "realizada";
-      const classeBadge = ehRealizada ? "badge-realizada" : "badge-pendente";
-      const textoStatus = ehRealizada ? "Realizada" : "Pendente";
-
-      return `
-        <tr>
-          <td>${item.ponto}</td>
-          <td>${item.responsavel}</td>
-          <td><span class="badge-status ${classeBadge}">${textoStatus}</span></td>
-          <td>${item.referencia}</td>
-        </tr>
-      `;
-    })
-    .join("");
-}
-
-function prepararEstruturaGrafico() {
-  const area = document.getElementById("area-grafico");
-  if (!area) return;
-
-  area.style.display = "block";
-  area.style.textAlign = "left";
-  area.innerHTML = `
-    <div style="display:flex; flex-direction:column; gap:16px; width:100%;">
-      <div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-weight:700; color:var(--cor-texto);">
-          <span>Realizadas</span>
-          <span id="grafico-texto-realizadas">0 (0%)</span>
-        </div>
-        <div style="height:22px; background:rgba(226, 232, 240, 0.85); border-radius:999px; overflow:hidden; box-shadow:inset 0 1px 3px rgba(15, 23, 42, 0.1);">
-          <div
-            id="barra-grafico-realizadas"
-            style="
-              width:0%;
-              height:100%;
-              border-radius:999px;
-              background:linear-gradient(90deg, #10b981 0%, #06b6d4 100%);
-              box-shadow:0 0 14px rgba(16, 185, 129, 0.35);
-              transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-            "
-          ></div>
-        </div>
-      </div>
-
-      <div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-weight:700; color:var(--cor-texto);">
-          <span>Pendentes</span>
-          <span id="grafico-texto-pendentes">0 (0%)</span>
-        </div>
-        <div style="height:22px; background:rgba(226, 232, 240, 0.85); border-radius:999px; overflow:hidden; box-shadow:inset 0 1px 3px rgba(15, 23, 42, 0.1);">
-          <div
-            id="barra-grafico-pendentes"
-            style="
-              width:0%;
-              height:100%;
-              border-radius:999px;
-              background:linear-gradient(90deg, #f59e0b 0%, #f97316 55%, #ec4899 100%);
-              box-shadow:0 0 14px rgba(245, 158, 11, 0.35);
-              transition:width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-            "
-          ></div>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function atualizarGrafico(lista) {
-  const barraRealizadas = document.getElementById("barra-grafico-realizadas");
-  const barraPendentes = document.getElementById("barra-grafico-pendentes");
-  const textoRealizadas = document.getElementById("grafico-texto-realizadas");
-  const textoPendentes = document.getElementById("grafico-texto-pendentes");
-
-  if (!barraRealizadas || !barraPendentes || !textoRealizadas || !textoPendentes) return;
-
-  const realizadas = lista.filter((item) => item.status === "realizada").length;
-  const pendentes = lista.filter((item) => item.status === "pendente").length;
-  const totalItem = realizadas + pendentes;
-
-  const percRealizadas = totalItem > 0 ? Math.round((realizadas / totalItem) * 100) : 0;
-  const percPendentes = totalItem > 0 ? Math.round((pendentes / totalItem) * 100) : 0;
-
-  textoRealizadas.textContent = `${realizadas} (${percRealizadas}%)`;
-  textoPendentes.textContent = `${pendentes} (${percPendentes}%)`;
-
-  requestAnimationFrame(() => {
-    barraRealizadas.style.width = `${percRealizadas}%`;
-    barraPendentes.style.width = `${percPendentes}%`;
+  document.getElementById("filtro-tipo-amostra")?.addEventListener("change", (e) => {
+    estadoPainel.tipoAmostra = e.target.value;
+    renderizarPainel();
   });
-}
 
-document.addEventListener("DOMContentLoaded", inicializarPainel);
+  document.getElementById("filtro-busca")?.addEventListener("input", (e) => {
+    estadoPainel.busca = e.target.value;
+    renderizarPainel();
+  });
+
+  document.getElementById("btn-limpar-filtros")?.addEventListener("click", () => {
+    estadoPainel = {
+      etapaAtiva: "Todas",
+      tipoAmostra: "",
+      busca: ""
+    };
+    const selTipo = document.getElementById("filtro-tipo-amostra");
+    const inpBusca = document.getElementById("filtro-busca");
+    if (selTipo) selTipo.value = "";
+    if (inpBusca) inpBusca.value = "";
+    renderizarPainel();
+  });
+
+  document.getElementById("btn-resetar-demo")?.addEventListener("click", () => {
+    reporColetasDemo();
+  });
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === CHAVE_COLETAS_DEMO) {
+      renderizarPainel();
+    }
+  });
+
+  renderizarPainel();
+});

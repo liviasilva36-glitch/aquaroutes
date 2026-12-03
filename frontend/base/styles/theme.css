@@ -1,65 +1,66 @@
-/* Kit Visual AquaRoutes - Tema Tecnológico & Vibrante (Pessoa 1) */
+/* Tema Base - AquaRoutes Telemetria & Engenharia (Alta Performance) */
+
 :root {
-  --cor-primaria: #0284c7;
-  --cor-primaria-escura: #082f49;
-  --cor-primaria-clara: #e0f2fe;
-  --cor-ciano-tech: #06b6d4;
-  --cor-roxo-tech: #6366f1;
+  --fonte-principal: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fonte-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Paleta tecnológica de precisão */
+  --cor-primaria: #06b6d4;
+  --cor-primaria-escura: #0b1324;
   --cor-esmeralda-tech: #10b981;
   --cor-ambar-tech: #f59e0b;
 
-  --cor-fundo: #f0f9ff;
+  /* Superfícies e leitura limpa */
+  --cor-fundo: #f1f5f9;
   --cor-superficie: #ffffff;
+  --cor-borda: #cbd5e1;
   --cor-texto: #0f172a;
   --cor-texto-suave: #475569;
-  --cor-borda: #bae6fd;
 
-  --cor-sucesso: #059669;
-  --cor-alerta: #d97706;
+  /* Sólidos puros para renderização leve */
+  --gradiente-topo: #0b1324;
+  --gradiente-acento: #0284c7;
 
-  --gradiente-topo: linear-gradient(135deg, #082f49 0%, #0369a1 55%, #0891b2 100%);
-  --gradiente-acento: linear-gradient(90deg, #06b6d4 0%, #3b82f6 50%, #6366f1 100%);
-  --sombra-card: 0 10px 25px -5px rgba(2, 132, 199, 0.12), 0 4px 10px -3px rgba(15, 23, 42, 0.05);
-  --sombra-hover: 0 16px 32px -8px rgba(6, 182, 212, 0.24), 0 6px 14px -4px rgba(99, 102, 241, 0.12);
-
-  --fonte-principal: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-  --raio-borda: 14px;
   --espaco-sm: 8px;
   --espaco-md: 16px;
   --espaco-lg: 24px;
+  --raio-borda: 8px;
   --altura-botao-min: 44px;
+  --sombra-card: none;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   font-family: var(--fonte-principal);
+  background-color: var(--cor-fundo);
   color: var(--cor-texto);
-  background:
-    radial-gradient(circle at 12% 8%, rgba(6, 182, 212, 0.14), transparent 36%),
-    radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.12), transparent 38%),
-    var(--cor-fundo);
-  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   min-height: var(--altura-botao-min);
-  padding: 10px 18px;
-  border-radius: 10px;
-  border: none;
+  padding: 8px 16px;
+  border-radius: var(--raio-borda);
   font-family: var(--fonte-principal);
-  font-weight: 700;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
   cursor: pointer;
-  transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-.btn:active {
-  transform: scale(0.98);
+  border: 1px solid transparent;
+  transition: background-color 0.1s linear, border-color 0.1s linear, color 0.1s linear;
 }

@@ -45,14 +45,474 @@
     </section>
 
     <section class="home-acoes" aria-label="Ações rápidas">
-      <a href="../painel/painel.html" class="btn btn-primario-tech" style="width:auto;">
+      <a href="#form-ficha-coleta" class="btn btn-primario-tech" style="width:auto;">
+        Nova Ficha de Coleta
+      </a>
+      <a href="../painel/painel.html" class="btn btn-atalho" style="width:auto;">
         Abrir Painel do Gestor
       </a>
+    </section>
+
+    <!-- FICHA DE COLETA DE AMOSTRA DE ÁGUA (OPERAÇÃO DE CAMPO) -->
+    <section class="ficha-coleta" aria-labelledby="titulo-ficha-coleta">
+      <header class="ficha-coleta__cabecalho">
+        <span class="ficha-coleta__etiqueta">Operação de Campo</span>
+        <h2 id="titulo-ficha-coleta" class="ficha-coleta__titulo">
+          Ficha de Coleta de Amostra de Água
+        </h2>
+        <p class="ficha-coleta__descricao">
+          Preenchimento em campo por etapa da rede (Captação, ETA, Reservatórios e Rede de Distribuição) e cadeia de custódia.
+        </p>
+      </header>
+
+      <div id="ficha-feedback" class="ficha-feedback" role="status" aria-live="polite" hidden></div>
+
+      <form id="form-ficha-coleta" class="ficha-coleta__form" novalidate>
+        <!-- 1. IDENTIFICAÇÃO DO PONTO E SISTEMA -->
+        <fieldset class="ficha-bloco">
+          <legend class="ficha-bloco__titulo">1. Identificação do Ponto e Etapa</legend>
+
+          <div class="ficha-campo">
+            <span class="ficha-rotulo">Etapa da rede *</span>
+            <div class="opcoes-grade" role="radiogroup" aria-label="Etapa da rede">
+              <label class="opcao-cartao">
+                <input type="radio" name="etapa_rede" value="Captacao" required />
+                <span>Captação / Manancial</span>
+              </label>
+              <label class="opcao-cartao">
+                <input type="radio" name="etapa_rede" value="ETA" />
+                <span>Estação de Tratamento (ETA)</span>
+              </label>
+              <label class="opcao-cartao">
+                <input type="radio" name="etapa_rede" value="Reservatorios" />
+                <span>Reservatório</span>
+              </label>
+              <label class="opcao-cartao">
+                <input type="radio" name="etapa_rede" value="Rede de Distribuicao" />
+                <span>Rede de Distribuição</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grade-2col">
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="subtipo-ponto">Subtipo do ponto *</label>
+              <select id="subtipo-ponto" name="subtipo_ponto" class="ficha-controle" required>
+                <option value="">Selecione o subtipo...</option>
+                <optgroup label="Captação">
+                  <option value="Rio">Rio</option>
+                  <option value="Barragem">Barragem</option>
+                  <option value="Poco">Poço</option>
+                </optgroup>
+                <optgroup label="Estação de Tratamento (ETA)">
+                  <option value="Entrada do Tratamento">Entrada do Tratamento</option>
+                  <option value="Saida do Tratamento">Saída do Tratamento / Tanques</option>
+                </optgroup>
+                <optgroup label="Reservatórios">
+                  <option value="Reservatorio de Bairro">Reservatório de Bairro / Caixa d'Água</option>
+                </optgroup>
+                <optgroup label="Rede de Distribuição">
+                  <option value="Cavalete / Hidrometro">Cavalete / Hidrômetro</option>
+                  <option value="Torneira de Coleta Propria">Torneira de Coleta Própria (antes do reservatório)</option>
+                  <option value="Outro Ponto de Rede">Outro ponto na rede</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="codigo-ponto">Código do Ponto de Coleta *</label>
+              <input
+                id="codigo-ponto"
+                name="codigo_ponto"
+                type="text"
+                class="ficha-controle"
+                placeholder="Ex.: PT-RD-014"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="grade-2col">
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="municipio-localidade">Município / Localidade *</label>
+              <input
+                id="municipio-localidade"
+                name="municipio_localidade"
+                type="text"
+                class="ficha-controle"
+                required
+              />
+            </div>
+
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="saa">Sistema de Abastecimento (SAA) *</label>
+              <input
+                id="saa"
+                name="saa"
+                type="text"
+                class="ficha-controle"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="grade-2col">
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="setor-pressao">Setor de Abastecimento / Zona de Pressão</label>
+              <input
+                id="setor-pressao"
+                name="setor_pressao"
+                type="text"
+                class="ficha-controle"
+              />
+            </div>
+
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="endereco-referencia">Endereço / Ponto de Referência *</label>
+              <input
+                id="endereco-referencia"
+                name="endereco_referencia"
+                type="text"
+                class="ficha-controle"
+                required
+              />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 2. DADOS DA COLETA -->
+        <fieldset class="ficha-bloco">
+          <legend class="ficha-bloco__titulo">2. Dados da Coleta</legend>
+
+          <div class="grade-2col">
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="data-coleta">Data da Coleta *</label>
+              <input
+                id="data-coleta"
+                name="data_coleta"
+                type="date"
+                class="ficha-controle"
+                required
+              />
+            </div>
+
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="hora-coleta">Hora da Coleta *</label>
+              <input
+                id="hora-coleta"
+                name="hora_coleta"
+                type="time"
+                class="ficha-controle"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="ficha-campo">
+            <span class="ficha-rotulo">Tipo de Amostra *</span>
+            <div class="opcoes-linha" role="radiogroup" aria-label="Tipo de Amostra">
+              <label class="opcao-cartao">
+                <input type="radio" name="tipo_amostra" value="Agua Bruta" required />
+                <span>Água Bruta</span>
+              </label>
+              <label class="opcao-cartao">
+                <input type="radio" name="tipo_amostra" value="Agua Tratada" />
+                <span>Água Tratada</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="ficha-campo">
+            <span class="ficha-rotulo">Motivo da Coleta *</span>
+            <div class="opcoes-grade" role="radiogroup" aria-label="Motivo da Coleta">
+              <label class="opcao-cartao">
+                <input type="radio" name="motivo_coleta" value="Rotina" required />
+                <span>Rotina / Plano de Amostragem</span>
+              </label>
+              <label class="opcao-cartao">
+                <input type="radio" name="motivo_coleta" value="Reclamacao" />
+                <span>Reclamação de Cliente</span>
+              </label>
+              <label class="opcao-cartao">
+                <input type="radio" name="motivo_coleta" value="Reanalise" />
+                <span>Reanálise</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="ficha-campo">
+            <span class="ficha-rotulo">Condições Climáticas *</span>
+            <div class="opcoes-linha" role="radiogroup" aria-label="Condições Climáticas">
+              <label class="opcao-cartao">
+                <input type="radio" name="condicoes_climaticas" value="Sol" required />
+                <span>Sol</span>
+              </label>
+              <label class="opcao-cartao">
+                <input type="radio" name="condicoes_climaticas" value="Nublado" />
+                <span>Nublado</span>
+              </label>
+              <label class="opcao-cartao">
+                <input type="radio" name="condicoes_climaticas" value="Chuva" />
+                <span>Chuva</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 3. MEDIÇÕES REALIZADAS EM CAMPO (IN LOCO) -->
+        <fieldset class="ficha-bloco">
+          <legend class="ficha-bloco__titulo">3. Medições Realizadas em Campo (In Loco)</legend>
+
+          <div class="grade-3col">
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="cloro-livre">Cloro Residual Livre (mg/L)</label>
+              <input
+                id="cloro-livre"
+                name="cloro_residual_livre_mg_l"
+                type="number"
+                step="0.01"
+                min="0"
+                inputmode="decimal"
+                class="ficha-controle"
+                placeholder="0,00"
+              />
+            </div>
+
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="turbidez">Turbidez (uT)</label>
+              <input
+                id="turbidez"
+                name="turbidez_ut"
+                type="number"
+                step="0.01"
+                min="0"
+                inputmode="decimal"
+                class="ficha-controle"
+                placeholder="0,00"
+              />
+            </div>
+
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="ph">pH</label>
+              <input
+                id="ph"
+                name="ph"
+                type="number"
+                step="0.1"
+                min="0"
+                max="14"
+                inputmode="decimal"
+                class="ficha-controle"
+                placeholder="7,0"
+              />
+            </div>
+
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="temperatura-agua">Temperatura da Água (°C)</label>
+              <input
+                id="temperatura-agua"
+                name="temperatura_agua_c"
+                type="number"
+                step="0.1"
+                inputmode="decimal"
+                class="ficha-controle"
+                placeholder="25,0"
+              />
+            </div>
+
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="fluor">Flúor (mg/L) — quando aplicável</label>
+              <input
+                id="fluor"
+                name="fluor_mg_l"
+                type="number"
+                step="0.01"
+                min="0"
+                inputmode="decimal"
+                class="ficha-controle"
+                placeholder="0,00"
+              />
+            </div>
+          </div>
+
+          <div class="ficha-campo">
+            <label class="ficha-rotulo" for="observacoes-campo">Observações de Campo</label>
+            <textarea
+              id="observacoes-campo"
+              name="observacoes_campo"
+              rows="3"
+              class="ficha-controle ficha-textarea"
+              placeholder="Ex.: torneira de coleta própria antes do reservatório, odor, cor ou intermitência..."
+            ></textarea>
+          </div>
+        </fieldset>
+
+        <!-- 4. ACONDICIONAMENTO E CADEIA DE CUSTÓDIA -->
+        <fieldset class="ficha-bloco">
+          <legend class="ficha-bloco__titulo">4. Acondicionamento e Cadeia de Custódia</legend>
+
+          <div class="ficha-campo">
+            <span class="ficha-rotulo">Frascos Coletados</span>
+            <div class="opcoes-grade" role="group" aria-label="Frascos Coletados">
+              <label class="opcao-cartao">
+                <input type="checkbox" name="frascos" value="Fisico-Quimico" />
+                <span>Físico-Químico</span>
+              </label>
+              <label class="opcao-cartao">
+                <input type="checkbox" name="frascos" value="Microbiologico (tiossulfato)" />
+                <span>Microbiológico (estéril com tiossulfato)</span>
+              </label>
+              <label class="opcao-cartao">
+                <input type="checkbox" name="frascos" value="Metais / Outros" />
+                <span>Metais / Outros</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grade-2col">
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="temp-caixa-termica">Temperatura da Caixa Térmica (°C)</label>
+              <input
+                id="temp-caixa-termica"
+                name="temperatura_caixa_termica_c"
+                type="number"
+                step="0.1"
+                inputmode="decimal"
+                class="ficha-controle"
+                placeholder="4,0"
+              />
+            </div>
+
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="coletor-responsavel">Coletor Responsável (Nome e Matrícula) *</label>
+              <input
+                id="coletor-responsavel"
+                name="coletor_responsavel"
+                type="text"
+                class="ficha-controle"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="grade-2col">
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="assinatura-coletor">Assinatura do Coletor (Nome / Rubrica)</label>
+              <input
+                id="assinatura-coletor"
+                name="assinatura_coletor"
+                type="text"
+                class="ficha-controle"
+              />
+            </div>
+
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="recebido-laboratorio-por">Recebido no Laboratório por</label>
+              <input
+                id="recebido-laboratorio-por"
+                name="recebido_laboratorio_por"
+                type="text"
+                class="ficha-controle"
+              />
+            </div>
+          </div>
+
+          <div class="grade-2col">
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="data-recebimento-lab">Data de Recebimento no Laboratório</label>
+              <input
+                id="data-recebimento-lab"
+                name="data_recebimento_lab"
+                type="date"
+                class="ficha-controle"
+              />
+            </div>
+
+            <div class="ficha-campo">
+              <label class="ficha-rotulo" for="hora-recebimento-lab">Hora de Recebimento no Laboratório</label>
+              <input
+                id="hora-recebimento-lab"
+                name="hora_recebimento_lab"
+                type="time"
+                class="ficha-controle"
+              />
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="ficha-acoes">
+          <button type="reset" class="btn-secundario">Limpar Campos</button>
+          <button type="submit" class="btn-primario">Salvar Ficha de Coleta</button>
+        </div>
+      </form>
     </section>
   </main>
 
   <script src="js/auth-demo.js"></script>
   <script>
+    const CHAVE_COLETAS_DEMO = "aquaroutes_coletas_demo";
+
+    function lerColetasDemo() {
+      try {
+        const bruto = localStorage.getItem(CHAVE_COLETAS_DEMO);
+        const lista = bruto ? JSON.parse(bruto) : [];
+        return Array.isArray(lista) ? lista : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function salvarColetaDemo(registro) {
+      const atual = lerColetasDemo();
+      atual.unshift(registro);
+      localStorage.setItem(CHAVE_COLETAS_DEMO, JSON.stringify(atual));
+    }
+
+    function atualizarResumoHome() {
+      const salvas = lerColetasDemo().length;
+      const baseConcluidas = 2;
+      const basePendentes = 2;
+      const basePontos = 4;
+
+      const concluidas = baseConcluidas + salvas;
+      const pendentes = Math.max(0, basePendentes - salvas);
+      const pontos = Math.max(basePontos, concluidas + pendentes);
+
+      const elConcluidas = document.getElementById("home-concluidas");
+      const elPendentes = document.getElementById("home-pendentes");
+      const elPontos = document.getElementById("home-pontos");
+
+      if (elConcluidas) elConcluidas.textContent = String(concluidas);
+      if (elPendentes) elPendentes.textContent = String(pendentes);
+      if (elPontos) elPontos.textContent = String(pontos);
+    }
+
+    function preencherDataHoraPadrao(sessao) {
+      const agora = new Date();
+      const dataInput = document.getElementById("data-coleta");
+      const horaInput = document.getElementById("hora-coleta");
+      const coletorInput = document.getElementById("coletor-responsavel");
+
+      if (dataInput && !dataInput.value) {
+        dataInput.value = agora.toISOString().slice(0, 10);
+      }
+      if (horaInput && !horaInput.value) {
+        horaInput.value = agora.toTimeString().slice(0, 5);
+      }
+      if (coletorInput && !coletorInput.value && sessao?.nome) {
+        coletorInput.value = sessao.nome;
+      }
+    }
+
+    function mostrarFeedback(mensagem, tipo = "sucesso") {
+      const box = document.getElementById("ficha-feedback");
+      if (!box) return;
+      box.textContent = mensagem;
+      box.className = `ficha-feedback ficha-feedback--${tipo}`;
+      box.hidden = false;
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       const sessao = window.AquaAuthDemo ? window.AquaAuthDemo.obterSessaoDemo() : null;
       if (!sessao) {
@@ -70,8 +530,74 @@
         subtitulo.textContent = `Perfil ativo: ${sessao.perfil} • Resumo diário demonstrativo (dados fictícios).`;
       }
 
+      preencherDataHoraPadrao(sessao);
+      atualizarResumoHome();
+
       document.getElementById("btn-sair-home")?.addEventListener("click", () => {
         window.AquaAuthDemo.sairDemo("login.html");
+      });
+
+      const form = document.getElementById("form-ficha-coleta");
+      form?.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          mostrarFeedback("Confira os campos obrigatórios marcados com * antes de salvar.", "erro");
+          return;
+        }
+
+        const dados = new FormData(form);
+        const frascos = dados.getAll("frascos");
+
+        const registro = {
+          id: "COL-" + Date.now(),
+          criado_em: new Date().toISOString(),
+          registrado_por: sessao.nome,
+          etapa_rede: dados.get("etapa_rede"),
+          subtipo_ponto: dados.get("subtipo_ponto"),
+          codigo_ponto: String(dados.get("codigo_ponto") || "").trim(),
+          municipio_localidade: String(dados.get("municipio_localidade") || "").trim(),
+          saa: String(dados.get("saa") || "").trim(),
+          setor_pressao: String(dados.get("setor_pressao") || "").trim(),
+          endereco_referencia: String(dados.get("endereco_referencia") || "").trim(),
+          data_coleta: dados.get("data_coleta"),
+          hora_coleta: dados.get("hora_coleta"),
+          tipo_amostra: dados.get("tipo_amostra"),
+          motivo_coleta: dados.get("motivo_coleta"),
+          condicoes_climaticas: dados.get("condicoes_climaticas"),
+          cloro_residual_livre_mg_l: dados.get("cloro_residual_livre_mg_l") || null,
+          turbidez_ut: dados.get("turbidez_ut") || null,
+          ph: dados.get("ph") || null,
+          temperatura_agua_c: dados.get("temperatura_agua_c") || null,
+          fluor_mg_l: dados.get("fluor_mg_l") || null,
+          observacoes_campo: String(dados.get("observacoes_campo") || "").trim(),
+          frascos,
+          temperatura_caixa_termica_c: dados.get("temperatura_caixa_termica_c") || null,
+          coletor_responsavel: String(dados.get("coletor_responsavel") || "").trim(),
+          assinatura_coletor: String(dados.get("assinatura_coletor") || "").trim(),
+          recebido_laboratorio_por: String(dados.get("recebido_laboratorio_por") || "").trim(),
+          data_recebimento_lab: dados.get("data_recebimento_lab") || "",
+          hora_recebimento_lab: dados.get("hora_recebimento_lab") || ""
+        };
+
+        salvarColetaDemo(registro);
+        atualizarResumoHome();
+        mostrarFeedback(
+          `Ficha ${registro.id} salva para o ponto ${registro.codigo_ponto} (${registro.etapa_rede}).`,
+          "sucesso"
+        );
+
+        form.reset();
+        preencherDataHoraPadrao(sessao);
+      });
+
+      form?.addEventListener("reset", () => {
+        setTimeout(() => {
+          preencherDataHoraPadrao(sessao);
+          const box = document.getElementById("ficha-feedback");
+          if (box) box.hidden = true;
+        }, 0);
       });
     });
   </script>
