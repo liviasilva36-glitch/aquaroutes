@@ -7,80 +7,154 @@
   <link rel="stylesheet" href="styles/theme.css" />
   <link rel="stylesheet" href="styles/base-telas.css" />
 </head>
-<body>
-  <header class="tela-base-topo">
-    <div class="tela-base-marca">
-      <h1>AquaRoutes</h1>
-      <span class="selo-tech">DADOS DEMO</span>
-    </div>
-  </header>
+<body class="pagina-login-comando">
+  <main class="login-stage">
+    <!-- Lado esquerdo: palco visual de água e geolocalização -->
+    <aside class="login-palco-geo" aria-label="Contexto operacional de água e geolocalização">
+      <div class="palco-topo">
+        <span class="badge-ao-vivo">
+          <span class="ponto-pulso" aria-hidden="true"></span>
+          GEO-TELEMETRIA HÍDRICA · DADOS DEMO
+        </span>
+        <span class="coordenadas-mono">LAT -5.7945 · LNG -35.2110</span>
+      </div>
 
-  <main class="login-wrapper">
-    <section class="cartao-login" aria-labelledby="titulo-login">
-      <h2 id="titulo-login">Entrar na Plataforma</h2>
-      <p class="subtitulo-login">
-        Controle e mapeamento de coletas de água — ambiente demonstrativo.
-      </p>
+      <div class="palco-centro">
+        <p class="eyebrow-hídrico">INFRAESTRUTURA & ROTEAMENTO DE ÁGUA</p>
+        <h1 class="titulo-palco">
+          Precisão hídrica em cada rota de campo.
+        </h1>
+        <p class="descricao-palco">
+          Monitoramento integrado de captação, estações de tratamento, reservatórios e malha de distribuição com leitura espacial contínua.
+        </p>
 
-      <form id="form-login" novalidate>
-        <div class="campo-grupo">
-          <label for="email-usuario">E-mail</label>
-          <input
-            id="email-usuario"
-            name="email"
-            type="email"
-            placeholder="ex.: ana.demo@aquaroutes.local"
-            autocomplete="username"
-            required
+        <div class="rotas-diagrama" aria-hidden="true">
+          <svg viewBox="0 0 520 150" class="svg-rotas-agua" fill="none">
+            <defs>
+              <linearGradient id="fluxoAgua" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.15" />
+                <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#34d399" stop-opacity="0.9" />
+              </linearGradient>
+            </defs>
+            <!-- Curvas suaves remetendo a fluxo de água e curvas de nível -->
+            <path
+              d="M 10 112 C 110 112, 145 48, 255 62 C 350 75, 395 34, 505 38"
+              stroke="url(#fluxoAgua)"
+              stroke-width="2.5"
+              stroke-dasharray="6 5"
+            />
+            <path
+              d="M 10 132 C 130 128, 180 86, 290 96 C 380 104, 430 74, 505 78"
+              stroke="rgba(125, 211, 252, 0.22)"
+              stroke-width="1.5"
+            />
+            <!-- Nós de infraestrutura -->
+            <circle cx="95" cy="96" r="6" fill="#07101d" stroke="#22d3ee" stroke-width="2.5" />
+            <circle cx="255" cy="62" r="7" fill="#07101d" stroke="#06b6d4" stroke-width="2.5" />
+            <circle cx="410" cy="43" r="6" fill="#07101d" stroke="#34d399" stroke-width="2.5" />
+          </svg>
+
+          <div class="setores-grid">
+            <div class="setor-chip">
+              <span class="setor-nome">Captação</span>
+              <span class="setor-dado tabular">SETOR 01</span>
+            </div>
+            <div class="setor-chip">
+              <span class="setor-nome">ETA & Reservas</span>
+              <span class="setor-dado tabular">SETOR 02</span>
+            </div>
+            <div class="setor-chip">
+              <span class="setor-nome">Distribuição</span>
+              <span class="setor-dado tabular">ROTAS ATIVAS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="palco-rodape tabular">
+        <span>AQUAROUTES · INTELIGÊNCIA EM CAMPO</span>
+        <span>MODO DEMONSTRATIVO</span>
+      </footer>
+    </aside>
+
+    <!-- Lado direito: console de autenticação -->
+    <section class="login-console" aria-labelledby="titulo-login">
+      <div class="cartao-login">
+        <div class="console-cabecalho">
+          <img
+            src="assets/aquaroutes.jpg"
+            alt="AquaRoutes — Inteligência em Campo"
+            class="logo-console"
           />
+          <span class="selo-tech">DADOS DEMO</span>
         </div>
 
-        <div class="campo-grupo">
-          <label for="senha-usuario">Senha</label>
-          <input
-            id="senha-usuario"
-            name="senha"
-            type="password"
-            placeholder="Digite sua senha demo"
-            autocomplete="current-password"
-            required
-          />
-        </div>
+        <h2 id="titulo-login">Entrar na Plataforma</h2>
+        <p class="subtitulo-login">
+          Acesse o controle operacional e o mapeamento de coletas de água.
+        </p>
 
-        <button type="submit" class="btn btn-primario-tech">
-          Entrar
-        </button>
+        <form id="form-login" novalidate>
+          <div class="campo-grupo">
+            <label for="email-usuario">E-mail</label>
+            <input
+              id="email-usuario"
+              name="email"
+              type="email"
+              placeholder="ex.: ana.demo@aquaroutes.local"
+              autocomplete="username"
+              required
+            />
+          </div>
 
-        <div id="mensagem-erro-login" class="mensagem-erro" role="alert" hidden></div>
-      </form>
+          <div class="campo-grupo">
+            <label for="senha-usuario">Senha</label>
+            <input
+              id="senha-usuario"
+              name="senha"
+              type="password"
+              placeholder="Digite sua senha demo"
+              autocomplete="current-password"
+              required
+            />
+          </div>
 
-      <div class="atalhos-demo" aria-label="Atalhos de usuários demonstrativos">
-        <p>Atalhos rápidos (dados fictícios):</p>
-        <div class="atalhos-lista">
-          <button
-            type="button"
-            class="btn btn-atalho"
-            data-atalho-email="ana.demo@aquaroutes.local"
-            data-atalho-senha="demo123"
-          >
-            Ana (Campo)
+          <button type="submit" class="btn btn-primario-tech">
+            Acessar Console
           </button>
-          <button
-            type="button"
-            class="btn btn-atalho"
-            data-atalho-email="carlos.demo@aquaroutes.local"
-            data-atalho-senha="demo123"
-          >
-            Carlos (Campo)
-          </button>
-          <button
-            type="button"
-            class="btn btn-atalho"
-            data-atalho-email="marina.demo@aquaroutes.local"
-            data-atalho-senha="demo123"
-          >
-            Marina (Gestora)
-          </button>
+
+          <div id="mensagem-erro-login" class="mensagem-erro" role="alert" hidden></div>
+        </form>
+
+        <div class="atalhos-demo" aria-label="Atalhos de usuários demonstrativos">
+          <p>Atalhos rápidos (dados fictícios):</p>
+          <div class="atalhos-lista">
+            <button
+              type="button"
+              class="btn btn-atalho"
+              data-atalho-email="ana.demo@aquaroutes.local"
+              data-atalho-senha="demo123"
+            >
+              Ana (Campo)
+            </button>
+            <button
+              type="button"
+              class="btn btn-atalho"
+              data-atalho-email="carlos.demo@aquaroutes.local"
+              data-atalho-senha="demo123"
+            >
+              Carlos (Campo)
+            </button>
+            <button
+              type="button"
+              class="btn btn-atalho"
+              data-atalho-email="marina.demo@aquaroutes.local"
+              data-atalho-senha="demo123"
+            >
+              Marina (Gestora)
+            </button>
+          </div>
         </div>
       </div>
     </section>
